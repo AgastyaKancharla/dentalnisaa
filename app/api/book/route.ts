@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
+// always run on request: availability changes as bookings come in
+export const dynamic = "force-dynamic";
+
 // This route is the single point of contact between the booking form and
 // the clinic's no-code backend (Google Sheet + Apps Script Web App). See
 // /docs/BOOKING_BACKEND_SETUP.md for how to create and deploy that script.
@@ -65,10 +68,26 @@ function bookingId(day: string, slot: string): string {
   return `DN-${d.slice(6, 8)}${d.slice(4, 6)}-${t}-${rand}`;
 }
 
-// The booking page asks which slots are already taken. The Sheet does not
-// expose that, so every slot is offered and the clinic confirms on WhatsApp.
+// The booking page asks which slots are already taken ("YYYY-MM-DD HH:MM").
+// The Apps Script's doGet() returns { booked: [{ day, slot }] }; pass those through.
+// Fails open: if the Sheet can't be reached, every slot is offered and the clinic confirms on WhatsApp.
 export async function GET() {
-  return NextResponse.json({ taken: [] });
+  const webhookUrl = process.env.BOOKING_WEBHOOK_URL;
+  if (!webhookUrl) return NextResponse.json({ taken: [] });
+  try {
+    const upstream = await fetch(webhookUrl, { method: "GET", cache: "no-store" });
+    if (!upstream.ok) return NextResponse.json({ taken: [] });
+    const data = await upstream.json();
+    const booked: unknown[] = Array.isArray(data?.booked) ? data.booked : [];
+    const taken = booked
+      .map((b) => (b && typeof b === "object" ? (b as Record<string, unknown>) : {}))
+      .filter((b) => typeof b.day === "string" && typeof b.slot === "string")
+      .map((b) => `${b.day} ${b.slot}`)
+      .filter((k) => /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(k));
+    return NextResponse.json({ taken });
+  } catch {
+    return NextResponse.json({ taken: [] });
+  }
 }
 
 export async function POST(req: NextRequest) {
