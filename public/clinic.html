@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the clinic: photos and a walk-through | DentalNisaa</title>
+<meta name="description" content="Walk through DentalNisaa in Kadarenahalli, Bengaluru: the corridor, reception, Dr. Neha&#x27;s cabin and two treatment chairs, with real photos of every corner.">
+<link rel="canonical" href="https://dentalnisaa.com/clinic.html">
+<meta property="og:title" content="Inside the clinic: photos and a walk-through | DentalNisaa"><meta property="og:description" content="Walk through DentalNisaa in Kadarenahalli, Bengaluru: the corridor, reception, Dr. Neha&#x27;s cabin and two treatment chairs, with real photos of every corner."><meta property="og:type" content="website"><meta property="og:image" content="https://dentalnisaa.com/img/wall-wide.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.gal{columns:3 300px;column-gap:16px}
+.gal figure{break-inside:avoid;margin:0 0 16px;border-radius:20px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--ink)}
+.gal img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 14px;background:linear-gradient(0deg,rgba(8,36,22,.8),rgba(8,36,22,0));color:#fff;font-size:14.5px}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,1200px);max-height:90vh}
+dialog.lb::backdrop{background:rgba(8,20,14,.9)}
+dialog.lb img{max-width:100%;max-height:84vh;border-radius:14px}
+dialog.lb p{color:#fff;margin-top:10px;font-size:15px}
+dialog.lb button{position:fixed;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+</style><style>/* ===== clinic walk-through ===== */
+#clinic{position:relative;z-index:3;background:#EEF0EC;padding-top:clamp(90px,10vw,140px)}
+.cl-head{max-width:1440px;margin:0 auto;padding:0 var(--pad) clamp(40px,5vw,70px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.cl-head .eyeb,.cl-head h2{grid-column:1/8}
+.cl-head h2{font:400 clamp(36px,4.8vw,74px)/1.04 var(--d);letter-spacing:-.02em;color:var(--ink)}
+.cl-head .side{grid-column:8/13;color:var(--mu);max-width:38ch;margin:0}
+/* without motion: a simple photo strip + the copy */
+.cl-cam,.cl-vig,.cl-map,.cl-pills,.cl-hint{display:none}
+.cl-stills{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 var(--pad)}
+.cl-stills figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:3/4}
+.cl-stills img{width:100%;height:100%;object-fit:cover;display:block}
+.cl-copy{padding:28px var(--pad) 60px;display:grid;gap:26px}
+.cl-k{font:500 14px var(--b);color:#835D28;margin:0 0 10px}
+.cl-txt h3{font:400 clamp(30px,3vw,48px)/1.06 var(--d);color:var(--ink);margin:0 0 14px;letter-spacing:-.015em}
+.cl-txt p{color:var(--mu);margin:0;max-width:40ch}
+.cl-txt .dacts{margin-top:24px}
+.b-gold{background:var(--gold);color:var(--deep)}.b-gold:hover{background:#E0B46E}
+.b-glass{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}.b-glass:hover{background:rgba(255,255,255,.2)}
+
+/* cinematic mode */
+.cl-on .cl-stills{display:none}
+.cl-on .cl-track{height:600svh}
+.cl-on .cl-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.cl-on .cl-cam{display:block;position:absolute;inset:0;width:100%;height:100%}
+.cl-on .cl-copy{position:absolute;left:var(--pad);top:0;bottom:0;width:calc(38vw - var(--pad) - 56px);padding:0;display:grid;align-items:center;pointer-events:none}
+.cl-on .cl-txt{grid-area:1/1;visibility:hidden}
+.cl-on .cl-txt.on{visibility:visible}
+.cl-on .cl-txt .cl-k,.cl-on .cl-txt>p,.cl-on .cl-txt .dacts{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.cl-on .cl-txt.on .cl-k{opacity:1;transform:none}
+.cl-on .cl-txt.on>p{opacity:1;transform:none;transition-delay:.18s}
+.cl-on .cl-txt.on .dacts{opacity:1;transform:none;transition-delay:.3s;pointer-events:auto}
+.cl-on .cl-txt .wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.cl-on .cl-txt .w{display:inline-block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 40ms)}
+.cl-on .cl-txt.on .w{transform:none}
+.cl-on .cl-txt.out{visibility:visible}
+.cl-on .cl-txt.out .w{transform:translateY(-110%);transition-duration:.45s;transition-delay:0s}
+.cl-on .cl-txt.out .cl-k,.cl-on .cl-txt.out>p{opacity:0;transform:translateY(-10px);transition-delay:0s}
+.cl-on .cl-txt.fin{position:absolute;left:0;top:0;width:80vw;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:center;text-align:left;margin-left:calc(-1 * var(--pad))}
+.cl-on .cl-txt.fin .cl-k{grid-column:1;margin-bottom:6px}.cl-on .cl-txt.fin h3{grid-column:1;margin:0}.cl-on .cl-txt.fin>p{grid-column:1;margin-top:6px!important;font-size:14.5px}
+.cl-on .cl-txt.fin .dacts{grid-column:2;grid-row:1/4;margin:0}
+.cl-on .cl-txt.fin .cl-k{color:var(--gold)}
+.cl-on .cl-txt.fin h3{color:#fff;font-size:clamp(26px,2.4vw,36px)}
+.cl-on .cl-txt.fin>p{color:rgba(255,255,255,.8);max-width:none}
+
+.cl-on .cl-map{display:block;position:absolute;left:var(--pad);bottom:clamp(110px,14vh,150px);width:150px;pointer-events:none;transition:opacity .4s}
+.cl-map svg{width:100%;display:block;overflow:visible}
+.cl-map .room{fill:rgba(15,64,44,.04);stroke:rgba(15,64,44,.25);stroke-width:1}
+.cl-map .room.desk{fill:rgba(209,160,87,.12);stroke:rgba(209,160,87,.6)}
+.cl-map text{font:500 8.5px var(--b);fill:var(--mu);text-anchor:middle}
+.cl-map .route-bg{fill:none;stroke:rgba(15,64,44,.15);stroke-width:2;stroke-dasharray:3 4}
+.cl-map .route{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cl-map .you{fill:var(--gold);stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 6px rgba(209,160,87,.9))}
+.cl-map p{font:500 12px var(--b);color:var(--mu);margin:8px 0 0}
+.cl-on .cl-hint{display:flex;align-items:center;gap:10px;position:absolute;right:calc(31vw - 70px);bottom:clamp(110px,14vh,150px);font:500 13px var(--b);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4);transition:opacity .4s;pointer-events:none}
+.cl-hint span{width:18px;height:28px;border:1.5px solid rgba(255,255,255,.9);border-radius:10px;position:relative}
+.cl-hint span::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:clh 1.6s ease-in-out infinite}
+@keyframes clh{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+@media(max-width:899px){
+ .cl-head .eyeb,.cl-head h2,.cl-head .side{grid-column:1/-1}
+ .cl-stills{grid-template-columns:1fr 1fr}
+ .cl-on .cl-vig{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,36,22,.4) 0%,rgba(8,36,22,0) 22%,rgba(8,36,22,0) 46%,rgba(8,36,22,.88) 80%,rgba(8,36,22,.92) 100%)}
+ .cl-on .cl-copy{left:22px;right:22px;width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom) + 104px);align-items:end}
+ .cl-on .cl-txt .cl-k{color:var(--gold)}
+ .cl-on .cl-txt h3{color:#fff;font-size:32px}
+ .cl-on .cl-txt>p{color:rgba(255,255,255,.88);font-size:15.5px}
+ .cl-on .cl-txt.fin{position:relative;left:auto!important;top:auto!important;width:auto!important;margin-left:0;display:block}
+ .cl-on .cl-txt.fin .dacts{margin-top:18px}
+ .cl-on .cl-txt.fin h3{font-size:34px}
+ .cl-on .cl-txt.fin .dacts{justify-content:flex-start}
+ .cl-on .cl-map{display:none}
+ .cl-on .cl-pills{display:flex;gap:6px;position:absolute;left:22px;top:84px}
+ .cl-pills i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+ .cl-pills i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(var(--f,0));transform-origin:left}
+ .cl-on .cl-hint{right:auto;left:22px;top:110px;bottom:auto}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "@id": "https://dentalnisaa.com/#clinic", "name": "DentalNisaa Oral Care", "url": "https://dentalnisaa.com", "telephone": "+91-97312-14949", "email": "info.dentalnisaa@gmail.com", "foundingDate": "1995", "image": "https://dentalnisaa.com/img/wall-wide.jpg", "logo": "https://dentalnisaa.com/img/logo.png", "address": {"@type": "PostalAddress", "streetAddress": "29, 2nd Main Road, Subhash Chandra Bose Rd, Kadarenahalli, JHBCS Layout, Bendre Nagar", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560078", "addressCountry": "IN"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=DentalNisaa%20Oral%20Care%2C%2029%2C%202nd%20Main%20Road%2C%20Subhash%20Chandra%20Bose%20Rd%2C%20Kadarenahalli%2C%20JHBCS%20Layout%2C%20Bendre%20Nagar%2C%20Bengaluru%2C%20Karnataka%20560078", "areaServed": ["Kadarenahalli", "Bendre Nagar", "Kumaraswamy Layout", "Banashankari", "Padmanabhanagar", "JP Nagar", "Bengaluru"], "paymentAccepted": "Cash, Credit Card, UPI", "priceRange": "Varies by treatment", "sameAs": ["https://www.instagram.com/dentalnisaa"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:30", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "16:30", "closes": "20:00"}], "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "195", "bestRating": "5"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dentalnisaa.com/"}, {"@type": "ListItem", "position": 2, "name": "The clinic", "item": "https://dentalnisaa.com/clinic.html"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ph" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.3.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-tooth" viewBox="0 0 26 28"><path d="M6 3c3-2 5 0 7 0s4-2 7 0c3 2 2 7 0 10-1 3-1 8-3 12-1 2-3 1-3-1 0-3-1-6-1-6s-1 3-1 6c0 2-2 3-3 1-2-4-2-9-3-12C4 10 3 5 6 3z" fill="none" stroke="#D1A057" stroke-width="1.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M3.5 10h17" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd solid" id="hd"><div class="in">
+  <span class="status mstat" data-status><i></i><span>Mon to Sat, 10:30 am to 8 pm</span></span>
+  <nav aria-label="Main"><a href="treatments.html">Treatments</a><a href="doctors.html">Doctors</a><a href="clinic.html" aria-current=page>The clinic</a></nav>
+  <a class="brand" href="index.html" aria-label="DentalNisaa home"><img src="img/logo.png" alt="DentalNisaa Oral Care, since 1995" width="900" height="364"><span class="status" data-status><i></i><span>Mon to Sat, 10:30 am to 8 pm</span></span></a>
+  <nav class="r" aria-label="More"><span class="status hstat" data-status><i></i><span>Mon to Sat, 10:30 am to 8 pm</span></span><a href="reviews.html">Reviews</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+</div></header>
+<nav class="mnav" id="mnav" aria-label="Menu"><a class="m" href="index.html">Home</a><a class="m" href="treatments.html">Treatments</a><a class="m" href="doctors.html">Doctors</a><a class="m" href="clinic.html">The clinic</a><a class="m" href="reviews.html">Reviews</a><a class="m" href="faq.html">FAQ</a><a class="m" href="contact.html">Contact</a><a class="m" href="guides.html">Patient guides</a>
+  <div class="meta"><span class="status" data-status><i></i><span>Mon to Sat, 10:30 am to 8 pm</span></span><br>29, 2nd Main Road, Subhash Chandra Bose Rd, Kadarenahalli, JHBCS Layout, Bendre Nagar, Bengaluru, Karnataka 560078<br><a href="tel:+919731214949">+91 97312 14949</a></div>
+</nav>
+<main id="main">
+<section class="phero">
+  <div class="phero-ghost" aria-hidden="true">Clinic</div>
+  <div class="wrap">
+    <div class="t"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-current="page">The clinic</span></nav><p class="eyeb">The clinic</p><h1 data-split>Inside DentalNisaa</h1></div>
+    <p class="lede">Walk through the clinic before your visit, then browse every corner in the photos below. All photos on this page are of the clinic itself.</p>
+  </div>
+</section><section id="clinic" aria-labelledby="cl-h">
+  <div class="cl-head">
+    <p class="eyeb">Step inside</p>
+    <h2 id="cl-h" data-split>Walk through the clinic before you visit.</h2>
+    <p class="side" data-split>Keep scrolling: you'll walk in from the corridor, past reception, into the doctor's cabin and over to the dental chairs.</p>
+  </div>
+
+  <div class="cl-track" id="clTrack">
+    <div class="cl-stage" id="clStage">
+      <canvas class="cl-cam" id="clCam" aria-hidden="true"></canvas>
+      <div class="cl-vig" aria-hidden="true"></div>
+      <!-- the same photos as plain images, for search engines and when motion is off -->
+      <div class="cl-stills">
+        <figure><img src="img/walk/c.jpg" alt="Entrance corridor with a long bench, framed dental prints on a stone wall and reception at the far end" loading="lazy" decoding="async"></figure>
+        <figure><img src="img/walk/r.jpg" alt="Reception desk with glass partitions and the sterilisation room behind" loading="lazy" decoding="async"></figure>
+        <figure><img src="img/walk/d.jpg" alt="Dr. Neha Kulsum's consultation desk under the wall sign The Smile you desire and the experience you deserve" loading="lazy" decoding="async"></figure>
+        <figure><img src="img/walk/s.jpg" alt="Sofa and shelves in the consultation cabin" loading="lazy" decoding="async"></figure>
+        <figure><img src="img/walk/h.jpg" alt="Dental treatment chair with overhead light, sink and cabinets" loading="lazy" decoding="async"></figure>
+        <figure><img src="img/walk/p.jpg" alt="Two dental chairs side by side, separated by a glass partition" loading="lazy" decoding="async"></figure>
+      </div>
+
+      <div class="cl-copy">
+        <article class="cl-txt" data-s="0">
+          <p class="cl-k">The corridor</p>
+          <h3>Come in, take a seat.</h3>
+          <p>A bright, quiet corridor with seating for you and whoever comes with you. The anatomy prints on the wall are a good place to start asking questions.</p>
+        </article>
+        <article class="cl-txt" data-s="1">
+          <p class="cl-k">Reception</p>
+          <h3>Say hello at the front desk.</h3>
+          <p>Check in, tell us what's bothering you, and we'll get you settled. Just behind the glass is the sterilisation room.</p>
+        </article>
+        <article class="cl-txt" data-s="2">
+          <p class="cl-k">On your left</p>
+          <h3>Dr. Neha's cabin.</h3>
+          <p>Your visit starts with a conversation across this desk: what's wrong, what your options are, and what each one involves, before any treatment begins.</p>
+        </article>
+        <article class="cl-txt" data-s="3">
+          <p class="cl-k">On your right</p>
+          <h3>Two treatment chairs.</h3>
+          <p>Two fully equipped dental chairs, side by side behind a glass partition, so you're treated in your own space.</p>
+        </article>
+        <article class="cl-txt fin" data-s="4">
+          <p class="cl-k">That's the clinic</p>
+          <h3>Now come and see it in person.</h3>
+          <p>Kadarenahalli, Bengaluru. Monday to Saturday, 10:30 am to 2 pm and 4:30 to 8 pm.</p>
+          <div class="dacts"><a class="btn b-gold mag" href="book.html">Book a visit</a><a class="btn b-glass mag" href="https://www.google.com/maps/search/?api=1&amp;query=DentalNisaa%20Kadarenahalli%20Bengaluru">Get directions</a></div>
+        </article>
+      </div>
+
+      <div class="cl-map" aria-hidden="true">
+        <svg viewBox="0 0 160 150">
+          <rect class="room" x="8" y="10" width="62" height="56" rx="6"/><text x="39" y="41">Cabin</text>
+          <rect class="room" x="90" y="10" width="62" height="56" rx="6"/><text x="121" y="41">Chairs</text>
+          <rect class="room desk" x="62" y="72" width="36" height="15" rx="4"/><text x="80" y="82.5">Desk</text>
+          <rect class="room" x="66" y="92" width="28" height="52" rx="5"/>
+          <path class="route-bg" d="M80,140 L80,96 L39,96 L39,50 M39,96 L121,96 L121,50"/>
+          <path class="route" id="clRoute" d="M80,140 L80,102 Q80,96 74,96 L45,96 Q39,96 39,90 L39,50 L39,90 Q39,96 45,96 L115,96 Q121,96 121,90 L121,50"/>
+          <circle class="you" id="clYou" cx="80" cy="140" r="5"/>
+        </svg>
+        <p>You are here</p>
+      </div>
+      <div class="cl-pills" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cl-hint" aria-hidden="true"><span></span>Scroll to walk in</div>
+    </div>
+  </div>
+</section>
+<section class="sec paper"><div class="wrap"><div class="sh"><div class="t"><p class="eyeb">Photos</p><h2 data-split>Every corner, as it is</h2></div><p>Tap a photo to see it larger.</p></div><div class="gal"><figure class="reveal"><img src="img/waiting.jpg" alt="The corridor and waiting bench" loading="lazy" decoding="async"><figcaption>The corridor and waiting bench</figcaption></figure><figure class="reveal"><img src="img/reception.jpg" alt="Reception" loading="lazy" decoding="async"><figcaption>Reception</figcaption></figure><figure class="reveal"><img src="img/cabin-desk.jpg" alt="Dr. Neha&#x27;s consultation desk" loading="lazy" decoding="async"><figcaption>Dr. Neha&#x27;s consultation desk</figcaption></figure><figure class="reveal"><img src="img/cabin-corner.jpg" alt="A quiet corner in the cabin" loading="lazy" decoding="async"><figcaption>A quiet corner in the cabin</figcaption></figure><figure class="reveal"><img src="img/neha-cabin.jpg" alt="The cabin door" loading="lazy" decoding="async"><figcaption>The cabin door</figcaption></figure><figure class="reveal"><img src="img/cabin-wide.jpg" alt="The consultation cabin" loading="lazy" decoding="async"><figcaption>The consultation cabin</figcaption></figure><figure class="reveal"><img src="img/treatment-rooms.jpg" alt="Two treatment chairs behind glass" loading="lazy" decoding="async"><figcaption>Two treatment chairs behind glass</figcaption></figure><figure class="reveal"><img src="img/treatment-1.jpg" alt="Treatment chair" loading="lazy" decoding="async"><figcaption>Treatment chair</figcaption></figure><figure class="reveal"><img src="img/treatment-2.jpg" alt="The second chair" loading="lazy" decoding="async"><figcaption>The second chair</figcaption></figure><figure class="reveal"><img src="img/certificates.jpg" alt="Training certificates" loading="lazy" decoding="async"><figcaption>Training certificates</figcaption></figure><figure class="reveal"><img src="img/anatomy-wall.jpg" alt="The anatomy wall" loading="lazy" decoding="async"><figcaption>The anatomy wall</figcaption></figure><figure class="reveal"><img src="img/name-wall.jpg" alt="DentalNisaa" loading="lazy" decoding="async"><figcaption>DentalNisaa</figcaption></figure><figure class="reveal"><img src="img/smile-sign.jpg" alt="The sign on our wall" loading="lazy" decoding="async"><figcaption>The sign on our wall</figcaption></figure><figure class="reveal"><img src="img/entrance.jpg" alt="The entrance, looking out" loading="lazy" decoding="async"><figcaption>The entrance, looking out</figcaption></figure></div></div></section><dialog class="lb" aria-label="Photo"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog><section class="cta reveal" aria-label="Book a visit">
+  <div><h2>Come and see it in person.</h2><p>Monday to Saturday, 10:30 am to 2 pm and 4:30 to 8 pm.</p></div>
+  <div class="dacts"><a class="btn b-gold mag" href="book.html">Book a visit</a><a class="btn b-glass mag" href="https://wa.me/919731214949?text=Hi%2C%20I%27d%20like%20to%20book%20a%20visit.">WhatsApp us</a></div>
+</section>
+</main>
+<footer class="ft">
+  <div class="wrap">
+    <div class="about"><img class="lg" src="img/logo.png" alt="DentalNisaa" width="900" height="364" loading="lazy">
+      <p>A family dental clinic in Kadarenahalli, Bengaluru, near Kumaraswamy Layout, Banashankari and Padmanabhanagar. Trusted since 1995.</p></div>
+    <div><h4>Visit</h4><p>29, 2nd Main Road, Subhash Chandra Bose Rd, Kadarenahalli, JHBCS Layout, Bendre Nagar,<br>Bengaluru, Karnataka 560078</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=DentalNisaa%20Oral%20Care%2C%2029%2C%202nd%20Main%20Road%2C%20Subhash%20Chandra%20Bose%20Rd%2C%20Kadarenahalli%2C%20JHBCS%20Layout%2C%20Bendre%20Nagar%2C%20Bengaluru%2C%20Karnataka%20560078">Get directions</a></p></div>
+    <div class="hrs"><h4>Hours</h4><p><b>Mon to Sat</b><br>10:30 am to 2 pm<br>4:30 pm to 8 pm</p><p><b>Sunday</b> closed</p></div>
+    <div><h4>Contact</h4><ul><li><a href="tel:+919731214949">+91 97312 14949</a></li><li><a href="https://wa.me/919731214949">WhatsApp</a></li><li><a href="mailto:info.dentalnisaa@gmail.com">info.dentalnisaa@gmail.com</a></li><li><a href="https://www.instagram.com/dentalnisaa">Instagram</a></li></ul>
+      <h4 style="margin-top:22px">Pages</h4><ul><li><a href="treatments.html">Treatments</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="clinic.html">The clinic</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="faq.html">FAQ</a></li><li><a href="guides.html">Patient guides</a></li><li><a href="contact.html">Contact & booking</a></li></ul></div>
+    <div class="fine"><span>© 2026 DentalNisaa Oral Care. All rights reserved.</span><span>Photos marked "Representative photo" are stock images, not the clinic's patients.</span></div>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+919731214949"><svg class="i"><use href="#i-ph"/></svg>Call</a>
+  <a href="https://wa.me/919731214949"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=DentalNisaa%20Oral%20Care%2C%2029%2C%202nd%20Main%20Road%2C%20Subhash%20Chandra%20Bose%20Rd%2C%20Kadarenahalli%2C%20JHBCS%20Layout%2C%20Bendre%20Nagar%2C%20Bengaluru%2C%20Karnataka%20560078"><svg class="i"><use href="#i-pin"/></svg>Directions</a>
+  <a class="book" href="book.html"><svg class="i"><use href="#i-cal"/></svg>Book a visit</a>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+// ---- "walk into the clinic": one camera moving through the clinic's own photos, driven by scroll ----
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sec=$('#clinic'),track=$('#clTrack'),stage=$('#clStage'),cv=$('#clCam');
+if(window.ScrollTrigger&&cv.getContext&&!RM){
+  sec.classList.add('cl-on');
+  const ctx=cv.getContext('2d');
+  const txts=$$('.cl-txt'),pills=$$('.cl-pills i'),map=$('.cl-map'),hint=$('.cl-hint');
+  // wrap heading words for the rise
+  txts.forEach(t=>{const h=t.querySelector('h3');let i=0;h.innerHTML=h.textContent.split(' ').map(w=>`<span class="wm"><span class="w" style="--i:${i++}">${w}</span></span>`).join(' ')});
+  // photos (start loading as the section gets close)
+  const SRC={c:'img/walk/c.jpg',r:'img/walk/r.jpg',d:'img/walk/d.jpg',s:'img/walk/s.jpg',h:'img/walk/h.jpg',p:'img/walk/p.jpg'};
+  const IM={};let loading=false;
+  const load=()=>{if(loading)return;loading=true;for(const k in SRC){const im=new Image();im.decoding='async';im.src=SRC[k];im.onload=()=>{IM[k]=im;need=true}}};
+  new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load()},{rootMargin:'150% 0px'}).observe(sec);
+
+  // ---- helpers ----
+  const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  const seg=(t,a,b)=>cl((t-a)/(b-a));
+  const io=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;          // ease in-out
+  const sine=x=>-(Math.cos(Math.PI*x)-1)/2;
+  const lerp=(a,b,k)=>a+(b-a)*k;
+  let desk=matchMedia('(min-width:900px)').matches,dpr=1,SW=0,SH=0;
+  const size=()=>{desk=matchMedia('(min-width:900px)').matches;dpr=Math.min(devicePixelRatio||1,2);SW=stage.clientWidth;SH=stage.clientHeight;cv.width=Math.round(SW*dpr);cv.height=Math.round(SH*dpr);need=true};
+
+  // draw one photo through the camera: centre (cx,cy) in 0..1 of the photo, zoom z (1 = just fills the window)
+  let WR={x:0,y:0,w:0,h:0};
+  const shot=(k,cx,cy,z,a=1,ox=0,smear=0)=>{
+    const im=IM[k];if(!im||a<=0)return;
+    const {x,y,w,h}=WR,Iw=im.naturalWidth,Ih=im.naturalHeight;
+    const s=Math.max(w/Iw,h/Ih)*z*1.035;                       // 3.5% overscan so the sway never shows an edge
+    const vw=w/s,vh=h/s;
+    const px=cl(cx*Iw,vw/2,Iw-vw/2),py=cl(cy*Ih,vh/2,Ih-vh/2);
+    const sx=px-vw/2,sy=py-vh/2,dx=x+ox*w;
+    ctx.globalAlpha=a;ctx.drawImage(im,sx,sy,vw,vh,dx,y,w,h);
+    if(smear>0){ctx.globalAlpha=a*.28;ctx.drawImage(im,sx,sy,vw,vh,dx-smear,y,w,h);ctx.drawImage(im,sx,sy,vw,vh,dx+smear,y,w,h)}
+  };
+
+  // ---- the walk: six resting points, one scroll gesture moves you to the next ----
+  //  0 corridor · 1 reception · 2 turn left: the doctor's desk · 3 look left: the sofa corner
+  //  4 turn right: the first chair · 5 step back: both chairs and the hallway
+  const STEPS=5;
+  let amb=0,PR=null;const finEl=document.querySelector('.cl-txt.fin');                                                    // slow ambient drift (time based, never shaky)
+  const draw=t=>{
+    const fin=io(seg(t,4.35,5));                                 // window opens to full screen for the last view (desktop)
+    const x0=desk?SW*.38*(1-fin):0,r=desk?28*(1-fin):0;
+    WR={x:x0*dpr,y:0,w:(SW-x0)*dpr,h:SH*dpr};
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.save();ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(WR.x,WR.y,WR.w,WR.h,[r*dpr,0,0,r*dpr]);else ctx.rect(WR.x,WR.y,WR.w,WR.h);
+    ctx.clip();ctx.fillStyle='#0F402C';ctx.fillRect(WR.x,WR.y,WR.w,WR.h);
+    const br=1+.012*Math.sin(amb*.35),dx=.006*Math.sin(amb*.22);   // breathing: ±1% scale, tiny drift
+    const E=io;
+    // 0 → 1  walk forward: the corridor glides in and dissolves into reception
+    if(t<1){const u=E(seg(t,0,1));shot('c',.5+.08*u+dx,.56-.04*u,(1+.42*u)*br,1)}
+    if(t>0&&t<2){const a=E(seg(t,.3,.95)),u=E(seg(t,0,1));
+      const v=E(seg(t,1,2));                                     // turning away from reception (to the left)
+      shot('r',.47-.05*v+dx,.6,(1+.07*u)*br,a*(1-E(seg(t,1.15,1.85))),.34*v)}
+    // 1 → 2  turn left: reception slides away right, the doctor's desk slides in from the left
+    if(t>1&&t<3){const v=E(seg(t,1,2)),a=E(seg(t,1.1,1.8)),w=E(seg(t,2,3));
+      shot('d',.45+dx,.56,(1.04-.04*v+.03*w)*br,a*(1-E(seg(t,2.15,2.85))),-.34*(1-v)+.26*w)}
+    // 2 → 3  look left: the sofa corner
+    if(t>2&&t<4){const w=E(seg(t,2,3)),a=E(seg(t,2.1,2.8)),q=E(seg(t,3,4));
+      shot('s',.5+dx,.58,(1.04-.04*w)*br,a*(1-E(seg(t,3.15,3.85))),-.26*(1-w)-.34*q)}
+    // 3 → 4  turn right: the first chair slides in from the right
+    if(t>3&&t<5){const q=E(seg(t,3,4)),a=E(seg(t,3.1,3.8)),z=E(seg(t,4,5));
+      shot('h',.5+dx,.58,(1.12-.04*q-.08*z)*br,a*(1-E(seg(t,4.1,4.8))),.34*(1-q))}
+    // 4 → 5  step back: from the right-hand chair out to the whole room (both chairs + the hallway)
+    if(t>4&&IM.p){const z=E(seg(t,4,5)),a=E(seg(t,4.05,4.6)),im=IM.p,Iw=im.naturalWidth,Ih=im.naturalHeight;
+      const {x,y,w,h}=WR;
+      // start: a close-up on the right chair (cover, zoomed)
+      const s0=Math.max(w/Iw,h/Ih)*1.45,cx=.76*Iw*s0,cy=.6*Ih*s0;
+      let x0=x+w/2-cx,y0=y+h/2-cy;x0=Math.min(x,Math.max(x+w-Iw*s0,x0));y0=Math.min(y,Math.max(y+h-Ih*s0,y0));
+      // end: the whole photo, fitted to the width
+      const top=desk?82*dpr:0,room=desk?h-top-232*dpr:h*.62;
+      const s1=Math.min(w*(desk?.92:.98)/Iw,room/Ih);
+      const x1=x+(w-Iw*s1)/2,y1=desk?top+(room-Ih*s1)/2:h*.36-Ih*s1/2;
+      const s=lerp(s0,s1,z),X=lerp(x0,x1,z),Y=lerp(y0,y1,z);
+      // ambient: the same room, dark, behind the framed photo
+      if(z>0){ctx.globalAlpha=a*z;const sc=Math.max(w/Iw,h/Ih)*1.1;ctx.drawImage(im,x+(w-Iw*sc)/2,y+(h-Ih*sc)/2,Iw*sc,Ih*sc);
+        ctx.globalAlpha=a*z*.86;ctx.fillStyle='#0A2C1D';ctx.fillRect(x,y,w,h)}
+      ctx.globalAlpha=a;
+      if(z>.02){ctx.save();ctx.beginPath();const rr=14*dpr*z;if(ctx.roundRect)ctx.roundRect(X,Y,Iw*s,Ih*s,rr);else ctx.rect(X,Y,Iw*s,Ih*s);ctx.clip();ctx.drawImage(im,X,Y,Iw*s,Ih*s);ctx.restore()}
+      else ctx.drawImage(im,X,Y,Iw*s,Ih*s);
+      PR={x:X/dpr,y:Y/dpr,w:Iw*s/dpr,h:Ih*s/dpr};
+    }
+    ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+    const g=ctx.createRadialGradient(WR.x+WR.w/2,WR.h*.45,Math.min(WR.w,WR.h)*.35,WR.x+WR.w/2,WR.h*.5,Math.max(WR.w,WR.h)*.8);
+    g.addColorStop(0,'rgba(8,36,22,0)');g.addColorStop(1,`rgba(8,36,22,${.32*(1-fin)})`);ctx.fillStyle=g;ctx.fillRect(WR.x,WR.y,WR.w,WR.h);
+    ctx.restore();
+
+    map.style.opacity=1-io(seg(t,3.9,4.4));
+    if(desk&&PR){finEl.style.left=PR.x+'px';finEl.style.width=PR.w+'px';finEl.style.top=(PR.y+PR.h+18)+'px'}hint.style.opacity=t<.06?1:0;
+    const K=[[0,0],[1,.27],[2,.56],[3,.58],[4,1],[5,1]];let fr=1;
+    for(let j=1;j<K.length;j++)if(t<=K[j][0]){const A=K[j-1],B=K[j];fr=A[1]+(B[1]-A[1])*((t-A[0])/(B[0]-A[0]));break}
+    route.style.strokeDashoffset=RL*(1-fr);const P=route.getPointAtLength(RL*fr);you.setAttribute('cx',P.x);you.setAttribute('cy',P.y);
+    const PB=[0,1,2,4,4.6,5];pills.forEach((el,j)=>el.style.setProperty('--f',seg(t,PB[j]-.5,PB[j+1]-.5)));
+    const R=[[-1,.42],[.6,1.42],[1.6,3.42],[3.6,4.42],[4.6,9]];
+    let act=-1;R.forEach((q,j)=>{if(t>=q[0]&&t<q[1])act=j});
+    if(act!==shown){
+      if(shown>=0){const o=txts[shown];o.classList.remove('on');o.classList.add('out');setTimeout(()=>o.classList.remove('out'),650)}
+      if(act>=0){txts[act].classList.remove('out');txts[act].classList.add('on')}
+      shown=act;
+    }
+  };
+  const route=$('#clRoute'),you=$('#clYou'),RL=route.getTotalLength();route.style.strokeDasharray=RL;route.style.strokeDashoffset=RL;
+  let shown=-1,target=0,cur=0,need=true;
+
+  // scroll -> target time. One scroll gesture = one move: when the scrolling pauses mid-move,
+  // we glide on to the next resting point in the direction you were going.
+  const T=STEPS;let st=null,rest=0,idle=0,snapping=false,lastT=0;
+  st=ScrollTrigger.create({trigger:track,start:'top top',end:'bottom bottom',onUpdate:s=>{target=s.progress*T;if(target<=.001)rest=0;if(target>=T-.001)rest=T;clearTimeout(idle);if(!snapping)idle=setTimeout(snap,140)}});
+  const posFor=k=>st.start+(st.end-st.start)*(k/T);
+  const snap=()=>{
+    if(target<=0.001||target>=T-.001){rest=Math.round(target);return}
+    const d=target-rest;if(Math.abs(d)<.04){go(rest);return}
+    const next=d>0?Math.min(T,Math.max(rest+1,Math.ceil(target-.04))):Math.max(0,Math.min(rest-1,Math.floor(target+.04)));
+    go(next);
+  };
+  const go=k=>{const from=rest;rest=k;snapping=true;const y=posFor(k);
+    let ok=false;const done=()=>{if(ok)return;ok=true;snapping=false};setTimeout(done,2300);
+    if(window.__lenis)window.__lenis.scrollTo(y,{duration:Math.max(k,from)>=3?1.9:1.2,easing:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,onComplete:done,lock:false});
+    else{scrollTo({top:y,behavior:'smooth'});setTimeout(done,900)}
+  };
+  let t0=performance.now();
+  const loop=now=>{
+    const d=target-cur;
+    if(d!==0){cur+=Math.abs(d)>.0005?d*.22:d;draw(cur)}else if(need){need=false;draw(cur)}
+    if(vis)requestAnimationFrame(loop);else running=false;
+  };
+  let running=false,vis=false;
+  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!running){running=true;requestAnimationFrame(loop)}}),{rootMargin:'50px 0px'}).observe(stage);
+  size();addEventListener('resize',()=>{size()});
+  draw(0);
+}
+}
+</script>
+<script>{const lb=document.querySelector('dialog.lb');document.querySelectorAll('.gal figure').forEach(f=>f.addEventListener('click',()=>{const i=f.querySelector('img');lb.querySelector('img').src=i.src;lb.querySelector('img').alt=i.alt;lb.querySelector('p').textContent=i.alt;lb.showModal()}));lb.querySelector('button').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()})}</script>
+</body>
+</html>

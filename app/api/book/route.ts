@@ -41,10 +41,40 @@ function isValidPayload(body: unknown): body is BookingPayload {
   );
 }
 
+// The redesigned static booking page (public/book.html) sends
+// { name, phone, reason, treatment, date, time, doctor }. Map those onto the
+// original payload shape so the same Apps Script keeps receiving the same fields.
+function normalize(raw: unknown): unknown {
+  if (!raw || typeof raw !== "object") return raw;
+  const r = raw as Record<string, unknown>;
+  const str = (v: unknown) => (typeof v === "string" ? v : undefined);
+  return {
+    ...r,
+    treatment: str(r.treatment) || str(r.reason) || "Consultation",
+    day: str(r.day) ?? str(r.date),
+    slot: str(r.slot) ?? str(r.time),
+    reasonForVisit: str(r.reasonForVisit) ?? str(r.reason),
+  };
+}
+
+// A short booking reference shown to the patient, e.g. DN-0312-1630-7Q
+function bookingId(day: string, slot: string): string {
+  const d = day.replace(/[^0-9]/g, "");
+  const t = slot.replace(/[^0-9]/g, "").slice(0, 4);
+  const rand = Math.random().toString(36).slice(2, 4).toUpperCase();
+  return `DN-${d.slice(6, 8)}${d.slice(4, 6)}-${t}-${rand}`;
+}
+
+// The booking page asks which slots are already taken. The Sheet does not
+// expose that, so every slot is offered and the clinic confirms on WhatsApp.
+export async function GET() {
+  return NextResponse.json({ taken: [] });
+}
+
 export async function POST(req: NextRequest) {
   let body: unknown;
   try {
-    body = await req.json();
+    body = normalize(JSON.parse(await req.text()));
   } catch {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
@@ -72,6 +102,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const id = body.appointmentId || bookingId(body.day, body.slot);
+
   try {
     const upstream = await fetch(webhookUrl, {
       method: "POST",
@@ -91,7 +123,7 @@ export async function POST(req: NextRequest) {
         // Extra fields the /book multi-step flow can send, forwarded
         // alongside in case the script is later extended to use them —
         // harmless if it currently ignores them.
-        appointmentId: body.appointmentId,
+        appointmentId: id,
         doctor: body.doctor,
         reasonForVisit: body.reasonForVisit,
         patientType: body.patientType,
@@ -109,7 +141,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, id });
   } catch (err) {
     console.error("Failed to reach booking webhook:", err);
     return NextResponse.json(

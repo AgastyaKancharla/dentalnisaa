@@ -1,47 +1,30 @@
 /** @type {import('next').NextConfig} */
+// The redesigned DentalNisaa site is plain HTML in /public.
+// Next.js stays only to run the booking connector at /api/book, which forwards
+// bookings to the clinic's Google Sheet (BOOKING_WEBHOOK_URL on Vercel).
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  images: {
-    // Lets next/image fetch and optimize this remote photo through
-    // Vercel's own image pipeline (server-side, cached at the edge)
-    // instead of every visitor's browser depending directly on
-    // Unsplash's CDN being reachable on their network.
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-    ],
-  },
   async redirects() {
+    // addresses from the previous version of the site, so old links and Google results still land somewhere useful
     return [
-      // /book (multi-step wizard) was an unfinished parallel build that
-      // never got linked from anywhere on the site — every real CTA
-      // (Header, StickyCTA, Hero, FinalCTA, every treatment page, blog,
-      // contact) already points to /booking. Redirecting rather than
-      // deleting the wizard's source files: this repo has several
-      // sessions actively committing in parallel right now, and removing
-      // files mid-flight is the highest-risk kind of change to make
-      // under those conditions. This achieves the same practical outcome
-      // (nobody lands on /book again) without touching anyone else's
-      // in-progress work.
-      {
-        source: "/book/:path*",
-        destination: "/booking",
-        permanent: true,
-      },
+      { source: "/index", destination: "/", permanent: true },
+      { source: "/about", destination: "/clinic", permanent: true },
+      { source: "/booking", destination: "/book", permanent: true },
+      { source: "/book/confirmation", destination: "/book", permanent: true },
+      { source: "/blog", destination: "/guides", permanent: true },
+      { source: "/blog/:slug", destination: "/guides/:slug", permanent: true },
+      { source: "/gallery", destination: "/clinic", permanent: true },
+      { source: "/privacy", destination: "/contact", permanent: true },
     ];
   },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        ],
-      },
-    ];
+  async rewrites() {
+    return {
+      // the home page
+      beforeFiles: [{ source: "/", destination: "/index.html" }],
+      // clean addresses: /doctors serves doctors.html, /treatments/root-canal-treatment serves its .html page
+      fallback: [{ source: "/:path*", destination: "/:path*.html" }],
+    };
   },
 };
 
